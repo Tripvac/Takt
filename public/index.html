@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="praktika-api" content="demo">
+<meta name="praktika-presentation" content="false">
+<meta name="theme-color" content="#ffffff">
+<script src="./js/theme.js"></script>
+<link rel="icon" href="./assets/images/brand/takt-favicon.svg" type="image/svg+xml">
+<title>Такт — занятия и практика для студентов</title>
+<meta name="description" content="Учебный кабинет для записи на занятия. Курсы, расписание, записи и оценки в одном месте.">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./js/assets.js"></script>
+
+
+<script defer src="./demo-data.js"></script>
+<script defer src="./app.js"></script>
+
+</head>
+<body>
+<a class="btn skip" href="#main">Перейти к содержимому</a>
+<header class="masthead">
+  <div class="header-surface">
+  <div class="header-shell">
+  <div class="topbar">
+    <button class="brand" type="button" data-page="catalog" aria-label="Такт, каталог предметов">
+      <span class="brand-lockup"><img class="brand-logo brand-logo-light" src="./assets/images/brand/takt-logo.svg" width="174" height="60" alt=""><img class="brand-logo brand-logo-dark" src="./assets/images/brand/takt-logo-dark.svg" width="174" height="60" alt=""></span>
+    </button>
+    <div class="campus-context"><span>Технологии изучают на практике</span></div>
+    <div class="account">
+      <div class="header-tools">
+        <button type="button" class="header-tool" data-action="global-search" aria-label="Поиск по предметам и занятиям" title="Поиск · Ctrl+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button type="button" class="header-tool" data-action="theme-toggle" aria-label="Включить тёмную тему" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.3A8.5 8.5 0 0 1 10.7 3.5a8.5 8.5 0 1 0 9.8 9.8Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      </div>
+      <div class="auth-buttons" id="auth-buttons"><button type="button" class="btn register-btn" data-action="register">Регистрация</button><button type="button" class="btn primary sign-in-btn" data-action="sign-in">Войти</button></div>
+      <details class="menu" id="menu">
+        <summary class="account-trigger" aria-label="Открыть меню" aria-controls="nav"><span class="identity" id="identity" hidden></span><span class="menu-label">Меню</span></summary>
+        <div class="menu-panel">
+          <nav id="nav" aria-label="Разделы кабинета"></nav>
+          <div class="menu-appearance"><label for="theme-choice">Оформление</label><select id="theme-choice" data-theme-select aria-label="Тема оформления"><option value="system">Как на устройстве</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="header-navigation">
+    <nav class="primary-nav" id="primary-nav" aria-label="Основная навигация"></nav>
+    <div class="mobile-context" aria-label="Текущий раздел"><span id="mobile-current-page">Предметы</span><span>2026—2027</span></div>
+    <div class="header-meta"><span class="academic-year">Учебный год 2026—2027</span><a class="help-link" href="#help" data-page="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 1.8-2.5 3.5m0 3v1"/></svg>Помощь</a></div>
+  </div>
+  </div>
+  </div>
+</header>
+<div id="presentation-notice" class="presentation-notice" hidden><div class="container"><strong>Демонстрационная версия</strong><span>Тестовые данные · вход через Telegram</span></div></div>
+<main class="container" id="main" tabindex="-1"></main>
+<footer class="site-footer"><div class="footer-brand"><img class="brand-logo brand-logo-light" src="./assets/images/brand/takt-logo.svg" width="174" height="60" alt="Такт — учебный портал"><img class="brand-logo brand-logo-dark" src="./assets/images/brand/takt-logo-dark.svg" width="174" height="60" alt="Такт — учебный портал"></div><p>Учебный портал для студентов<br><span>Предметы, занятия и результаты обучения</span></p><div class="footer-links"><button class="text-button" type="button" data-page="catalog">Предметы</button><a class="text-button" href="#help" data-page="help">Помощь с обучением</a></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* Постоянная высота шапки сохраняет положение страницы при прокрутке. */
+:root{--header-offset:145px}
+html{scroll-padding-top:var(--header-offset)}
+.skip{z-index:40}
+.masthead{position:sticky;top:0;z-index:10;background:var(--header-bg);border-bottom:1px solid var(--line)}
+.header-surface{background:var(--header-bg)}
+.header-shell{max-width:1280px;margin:auto;padding:0 40px}
+.masthead .topbar{display:flex;align-items:center;gap:28px;min-height:83px;padding:12px 0;max-width:none}
+.masthead .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:var(--ink);border-radius:0;white-space:nowrap}
+.brand-lockup{display:block;flex:none;width:174px;height:60px}
+.brand-logo{display:block;width:174px;height:60px;object-fit:contain}
+.brand-logo-dark{display:none}
+[data-theme="dark"] .brand-logo-light{display:none}
+[data-theme="dark"] .brand-logo-dark{display:block}
+.campus-context{border-left:1px solid var(--line);padding-left:25px;color:var(--mute);font-size:.875rem;max-width:230px;line-height:1.4}
+.masthead .account{display:flex;align-items:center;gap:22px;margin-left:auto;min-width:0}
+.header-tools{display:flex;gap:4px}
+.header-tool{width:40px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:3px;color:var(--ink)}
+.header-tool svg{width:20px;height:20px}
+.header-tool:hover{background:var(--surface-alt)}
+.theme-sun{display:none}
+[data-theme="dark"] .theme-sun{display:block}
+[data-theme="dark"] .theme-moon{display:none}
+.masthead .auth-buttons{display:flex;align-items:center;gap:22px}
+.masthead .register-btn{background:none;border:0;padding:0;font-size:.875rem;font-weight:600}
+.masthead .sign-in-btn{border-radius:2px;min-height:43px;min-width:100px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);font-weight:800;padding:0 22px}
+.masthead .sign-in-btn:hover{background:var(--accent-light);border-color:var(--accent);color:var(--ink)}
+.header-navigation{display:flex;justify-content:space-between;align-items:stretch;min-height:51px;border-top:1px solid var(--line-soft);gap:20px}
+.masthead .primary-nav{display:flex;gap:30px;align-items:stretch}
+.masthead .primary-link{position:relative;border:0;border-radius:0;background:none;color:var(--mute);font-size:.9375rem;font-weight:600;padding:0;white-space:nowrap}
+.masthead .primary-link:hover{color:var(--ink)}
+.masthead .primary-link[aria-current="page"]{color:var(--ink)}
+.masthead .primary-link[aria-current="page"]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent)}
+.header-meta{display:flex;align-items:center;gap:28px}
+.academic-year{font-size:.8125rem;color:var(--mute)}
+.help-link{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:.875rem}
+.help-link:hover{text-decoration:underline;text-underline-offset:4px}
+.help-link svg{width:17px;height:17px}
+.mobile-context{display:none}
+.masthead .menu{position:relative;padding:0;border:0}
+.masthead .menu>summary{display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;list-style:none;cursor:pointer;padding:0;color:var(--ink)}
+.masthead .menu>summary::-webkit-details-marker{display:none}
+.masthead .identity{display:flex;align-items:center;gap:10px;padding:0}
+.masthead .identity .avatar{height:38px;width:38px;border-radius:3px;background:var(--accent-light);color:var(--accent-strong);font-size:.875rem}
+.identity-name{max-width:160px;line-height:1.4;text-align:left;font-size:.875rem}
+.identity-name small{display:block;font-size:.75rem;color:var(--mute)}
+.masthead.is-signed-in .menu-label{display:none}
+.masthead:not(.is-signed-in) .menu{display:none}
+.masthead .menu-panel{position:absolute;top:calc(100% + 14px);right:0;width:280px;max-height:calc(100dvh - 140px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px;box-shadow:0 8px 24px #00000010}
+.menu-group{display:grid;gap:3px}
+.menu-group+.menu-group{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.menu-mobile{display:none}
+.menu-caption{padding:12px 10px 5px;font-size:.8125rem;color:var(--mute)}
+.masthead .nav-item{font-size:.875rem;min-height:44px;padding:7px 10px;border-radius:2px}
+.nav-item[aria-current="page"]{background:var(--accent-light);color:var(--accent-strong)}
+.menu-appearance{border-top:1px solid var(--line);margin-top:8px;padding:12px 10px 5px}
+.menu-appearance label{display:block;font-size:.8125rem;color:var(--mute);margin-bottom:7px}
+.menu-appearance select{width:100%;min-height:40px;padding:6px 12px;border:1px solid var(--line);color:var(--ink);background:var(--paper);border-radius:2px;font-size:.875rem}
+@media(max-width:1000px){.campus-context{display:none}.academic-year{display:none}.masthead .primary-nav{gap:25px}.masthead .account{gap:16px}}
+@media(max-width:760px){
+ .brand-lockup,.masthead .brand-logo{width:149px;height:52px}
+ :root{--header-offset:129px}
+ .header-shell{padding:0 22px}.masthead .topbar{min-height:73px;gap:12px;padding:12px 0}.masthead .account{gap:8px}.masthead .register-btn{display:none}.header-tool{width:35px}.header-tools{gap:0}.masthead .sign-in-btn{min-width:68px;min-height:40px;padding:0 12px;font-size:.875rem}.header-navigation{min-height:48px;gap:0}.masthead .primary-nav{gap:24px;overflow-x:auto;scrollbar-width:none;max-width:100%}.masthead .primary-link{font-size:.875rem;min-height:48px}.header-meta{display:none}.masthead .identity-name{display:none}.masthead .menu-panel{right:0}.masthead .identity .avatar{width:35px;height:35px}.menu-mobile{display:grid}
+}
+@media(max-width:390px){.brand-lockup,.masthead .brand-logo{width:135px;height:47px}.header-shell{padding:0 16px}.masthead .brand{gap:7px}.header-tools [data-action="global-search"]{display:none}.masthead .primary-nav{gap:20px}.masthead .sign-in-btn{min-width:63px}}

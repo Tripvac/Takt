@@ -1,0 +1,28 @@
+/* Такт: нейтральные поверхности, чёрный и сдержанный красный. */
+@font-face{font-family:Mulish;src:url('../assets/fonts/Mulish-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Mulish;src:url('../assets/fonts/Mulish-500.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Mulish;src:url('../assets/fonts/Mulish-600.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Mulish;src:url('../assets/fonts/Mulish-700.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Mulish;src:url('../assets/fonts/Mulish-800.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{
+ color-scheme:light;
+ --canvas:#fbfbfa;--paper:#ffffff;--surface-alt:#f3f3f1;--surface-tint:#f1f1ee;
+ --line-soft:#eeeeeb;--line:#dfdfdb;--border-strong:#bdbdb7;
+ --ink:#242424;--mute:#686865;--accent:#b8463f;--accent-strong:#96382f;
+ --accent-light:#f8eeed;--on-accent:#ffffff;
+ --success:#3e6351;--success-bg:#edf4ef;--warning:#825e30;--danger:#aa3f37;--danger-bg:#f8eeed;
+ --scrim:rgba(20,20,20,.5);--header-bg:#ffffff;--strip-bg:#f3f3f1;
+ --button-bg:#242424;--button-hover:#3a3a38;--button-text:#ffffff;--image-label:#ffffff;--image-label-text:#242424;
+ --brand-pink:#eee5e3;--brand-purple:#b8463f;--radius:5px;
+ font-family:Mulish,Arial,sans-serif;font-size:16px;color:var(--ink);background:var(--canvas);
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --canvas:#191919;--paper:#222222;--surface-alt:#2a2a28;--surface-tint:#30302e;
+ --line-soft:#30302e;--line:#41413e;--border-strong:#686862;--ink:#f2f2ef;--mute:#b8b8b2;
+ --accent:#df958d;--accent-strong:#efb4ac;--accent-light:#3e2d2b;--on-accent:#242424;
+ --success:#b3cfbd;--success-bg:#293b30;--warning:#d9ba8c;--danger:#e4a49c;--danger-bg:#402c2a;
+ --scrim:rgba(0,0,0,.7);--header-bg:#1d1d1c;--strip-bg:#222220;
+ --button-bg:#f2f2ef;--button-hover:#deded8;--button-text:#242424;--image-label:#222222;--image-label-text:#f2f2ef;
+ --brand-pink:#443330;--brand-purple:#df958d;
+}

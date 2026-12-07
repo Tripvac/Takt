@@ -1,0 +1,14 @@
+.presentation-notice {border-bottom:1px solid var(--line); background:var(--paper); color:var(--mute); font-size:.875rem}
+.presentation-notice > div {display:flex; justify-content:space-between; gap:12px; padding-block:12px}
+.presentation-notice strong {color:var(--ink); font-weight:600}
+.access-page {min-height:100svh; display:grid; place-items:center; padding:32px 20px}
+.access-card {min-height:0; width:min(100%, 480px); padding:40px; border:1px solid var(--line); border-radius:18px; background:var(--paper)}
+.access-brand {display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; margin-bottom:48px}
+.access-brand > span {font-size:1.65rem; font-weight:750; letter-spacing:-.04em; line-height:1.2}
+.access-brand small {display:block; font-size:.85rem; font-weight:400; letter-spacing:0; color:var(--mute); margin-top:3px}
+.access-eyebrow {color:var(--mute); font-size:.875rem; margin:0 0 12px}
+.access-card h1 {font-size:1.85rem; letter-spacing:-.045em; line-height:1.2; margin:0 0 16px}
+#access-message {font-size:1rem; line-height:1.65; color:var(--mute); margin:0 0 24px}
+.access-progress {height:38px; display:flex; align-items:center}
+.access-footnote {margin-top:36px; padding-top:24px; border-top:1px solid var(--line); color:var(--mute); font-size:.85rem; line-height:1.65}
+@media(max-width:540px) {.access-card {padding:28px 24px}.access-brand {margin-bottom:36px}.presentation-notice > div {display:block}.presentation-notice span {display:block; margin-top:3px}}

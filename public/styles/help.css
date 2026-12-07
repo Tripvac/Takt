@@ -1,0 +1,52 @@
+/* Обычная страница помощи с оглавлением и адресуемыми разделами. */
+.help-layout { display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start;gap:64px;margin-top:39px; }
+.help-contents { position:sticky;top:var(--header-offset);padding-block:3px; }
+.help-contents-label { color:var(--mute);font-size:.6875rem;font-weight:600;letter-spacing:.1em;padding:0 13px 17px; }
+.help-contents nav { display:grid;gap:4px; }
+.help-contents a { display:flex;align-items:baseline;gap:12px;color:var(--mute);font-size:.875rem;line-height:1.55;padding:10px 13px;text-decoration:none;border-radius:6px; }
+.help-contents a>span { color:var(--mute);font-size:.6875rem;font-variant-numeric:tabular-nums; }
+.help-contents a:hover { color:var(--ink);background:var(--line-soft); }
+.help-contents [aria-current="location"] { color:var(--accent-strong);background:var(--accent-light); }
+.help-contents-note { margin:26px 13px 0;padding-top:19px;border-top:1px solid var(--line);font-size:.75rem;color:var(--mute);line-height:1.8; }
+.help-document { max-width:850px;padding:38px 43px;border:1px solid var(--line);border-radius:12px;background:var(--paper); }
+.help-document-label { display:block;color:var(--accent-strong);font-size:.75rem;font-weight:550;margin-bottom:12px; }
+.help-document-intro>p { max-width:640px;color:var(--ink);font-size:1.0625rem;line-height:1.9; }
+.help-section { scroll-margin-top:0;margin-top:34px;padding-top:33px;border-top:1px solid var(--line-soft); }
+.help-section:focus { outline:none; }
+.help-section:focus-visible { outline:2px solid var(--accent);outline-offset:10px;border-radius:3px; }
+.help-section-heading { display:flex;align-items:baseline;gap:13px;margin-bottom:19px; }
+.help-section-heading>span { color:var(--mute);font-size:.6875rem;font-variant-numeric:tabular-nums; }
+.help-section h2 { font-size:1.25rem;font-weight:650;line-height:1.4;letter-spacing:-.02em;color:var(--ink); }
+.help-section p { color:var(--mute);font-size:.9375rem;line-height:1.95;margin-top:14px; }
+.help-section p:first-of-type { margin-top:0; }
+.help-inline-link { display:inline-block;color:var(--accent-strong);font-size:.875rem;font-weight:550;text-decoration:underline;text-underline-offset:4px;margin-top:19px; }
+.help-inline-link:hover { color:var(--ink); }
+.help-document-end { display:flex;align-items:flex-start;gap:13px;margin-top:37px;padding-top:27px;border-top:1px solid var(--line); }
+.help-document-end>span { color:var(--success);margin-top:4px; }
+.help-document-end p { color:var(--mute);font-size:.8125rem;line-height:1.85; }
+.footer-links a { text-decoration:none; }
+.footer-links a:hover { text-decoration:underline;text-underline-offset:4px; }
+@media(max-width:1050px) {
+ .help-layout { grid-template-columns:210px minmax(0,1fr);gap:30px; }
+ .help-document { padding:32px; }
+}
+@media(max-width:760px) {
+ .help-layout { grid-template-columns:minmax(0,1fr);gap:26px;margin-top:27px; }
+ .help-contents { position:static;padding:20px;border:1px solid var(--line);border-radius:9px;background:var(--paper); }
+ .help-contents-label { padding:0 0 12px; }
+ .help-contents nav { grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px; }
+ .help-contents a { padding:7px 0;gap:9px;font-size:.8125rem; }
+ .help-contents a:hover,.help-contents [aria-current="location"] { background:none; }
+ .help-contents-note { display:none; }
+ .help-document { max-width:none;padding:28px; }
+}
+@media(max-width:510px) {
+ .help-contents { padding:19px; }
+ .help-contents nav { grid-template-columns:minmax(0,1fr);gap:1px; }
+ .help-document { padding:25px 21px;border-radius:9px; }
+ .help-document-intro>p { font-size:1rem;line-height:1.85; }
+ .help-section { margin-top:28px;padding-top:27px; }
+ .help-section h2 { font-size:1.125rem; }
+ .help-section-heading { gap:10px;margin-bottom:16px; }
+ .help-section p { font-size:.9375rem;line-height:1.85; }
+}

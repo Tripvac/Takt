@@ -1,0 +1,8 @@
+/* Входная точка CSS. Цвета, компоненты и компоновка разделены по файлам. */
+@import url('./styles/tokens.css');
+@import url('./styles/components.css');
+@import url('./styles/layout.css');
+@import url('./styles/header.css');
+@import url('./styles/help.css');
+@import url('./styles/presentation.css');
+@import url('./styles/takt.css');

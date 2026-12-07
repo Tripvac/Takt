@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum Category {
+  dev
+  design
+  db
+  qa
+  net
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(user)
+  bookings     Booking[]
+  grades       Grade[]
+  enrollments  Enrollment[]
+  progress     LessonProgress[]
+  submissions  Submission[]
+}
+
+model Teacher {
+  id      Int      @id @default(autoincrement())
+  name    String
+  field   String
+  lessons Lesson[]
+  courses Course[]
+}
+
+model Lesson {
+  id              Int       @id @default(autoincrement())
+  seedKey         String?   @unique
+  title           String
+  category        Category
+  date            DateTime  @db.Date
+  startTime       String
+  durationMinutes Int
+  room            String
+  capacity        Int
+  teacherId       Int
+  teacher         Teacher   @relation(fields: [teacherId], references: [id])
+  bookings        Booking[]
+  grades          Grade[]
+  courseId        String?
+  course          Course? @relation(fields: [courseId], references: [id])
+  content         Json?
+  progress        LessonProgress[]
+  submissions     Submission[]
+
+  @@index([date, startTime])
+  @@index([teacherId])
+  @@index([courseId])
+}
+
+model Course {
+  id          String @id
+  title       String
+  description String
+  category    Category
+  level       String
+  outcomes    String[]
+  teacherId   Int
+  teacher     Teacher @relation(fields: [teacherId], references: [id])
+  lessons     Lesson[]
+  enrollments Enrollment[]
+}
+
+model Enrollment {
+  id        Int @id @default(autoincrement())
+  userId    Int
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id])
+  course    Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+}
+
+model LessonProgress {
+  id          Int @id @default(autoincrement())
+  userId      Int
+  classId     Int
+  completedAt DateTime @default(now())
+  user        User @relation(fields: [userId], references: [id])
+  lesson      Lesson @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, classId])
+  @@index([classId])
+}
+
+model Submission {
+  id          Int @id @default(autoincrement())
+  userId      Int
+  classId     Int
+  answer      String
+  submittedAt DateTime @default(now())
+  reviewedAt  DateTime?
+  score       Int?
+  feedback    String?
+  user        User @relation(fields: [userId], references: [id])
+  lesson      Lesson @relation(fields: [classId], references: [id])
+
+  @@unique([userId, classId])
+  @@index([classId])
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  classId   Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  lesson    Lesson   @relation(fields: [classId], references: [id])
+
+  @@unique([userId, classId])
+  @@index([classId])
+}
+
+model Grade {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  classId  Int
+  score    Int
+  gradedAt DateTime @db.Date
+  user     User     @relation(fields: [userId], references: [id])
+  lesson   Lesson   @relation(fields: [classId], references: [id])
+
+  @@unique([userId, classId])
+  @@index([classId])
+}
